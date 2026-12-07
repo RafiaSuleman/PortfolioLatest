@@ -8,8 +8,29 @@ import { motion } from "framer-motion";
 
 
 const projects = [
-  {
+   {
     num: "01",
+    catagories: "MDX Blog",
+    title: "TechHives",
+    description:
+      "Modern blog platform: responsive design, dynamic posts, and seamless UX.",
+    stack: [{ name: "Tailwindcss" }, { name: "Nextjs" }, { name: "TypeScript" }, { name: "MDX" }],
+    image: "/assets/work/blogsection1.jpg",
+    live: "https://final-blog-pink.vercel.app/",
+    
+  },
+  {
+    num: "02",
+    catagories: "AI ChatBot",
+    title: "Relay | Everyday assistant Bot",
+    description:
+      "It streams real-time responses and offers four assistant personas, multi-turn conversations, and syntax-highlighted code blocks with one-click copying.",
+    stack: [{ name: "Tailwindcss" }, { name: "Nextjs" }, { name: "TypeScript" }, { name: "Groq API" },{ name: "OpenAI" },{ name: "JavaScript SDK" },{ name: "React Markdown" },{ name: "Highlight.js" },{ name: " Lucide React" }] ,
+    image: "/assets/work/image.png",
+    live: "https://relay-bot-rose.vercel.app/",
+  },
+  {
+    num: "03",
     catagories: "E-Commerce",
     title: "A Shopping Website - Electronics Gadget Store",
     description:
@@ -19,8 +40,42 @@ const projects = [
     live: "https://gadget-glide.vercel.app",
     github: "https://github.com/RafiaSuleman/GadgetGlide"
   },
+   {
+    num: "04",
+   catagories: "Fullstack", 
+    title: "AI-Powered Content Generator / Dashboard",
+    description:
+      "An end-to-end full-stack web application designed for real-time AI content generation. It features a responsive and modern frontend built with Next.js and Tailwind CSS, powered by a high-performance Python FastAPI backend. The system integrates the Groq Cloud API (openai/gpt-oss-120b) via asynchronous REST endpoints to deliver lightning-fast AI responses, complete with secure environment variable management and CORS configuration.",
+    stack: [
+      { name: "Next.js" }, 
+      { name: "Tailwindcss" }, 
+      { name: "AI & Cloud: Groq Cloud API" }, 
+      { name: "Backend: Python, FastAPI, Uvicorn" },
+      { name: "jsPDF" }
+    ],
+    image: "/assets/work/aiwritter.png", // Is path par apna screenshot save karein
+    live: "https://ai-content-writer-liart.vercel.app/",
+    github: "https://github.com/RafiaSuleman/AIContentWriter", // Apna GitHub link yahan dalein
+  },
+   {
+    num: "05",
+   catagories: "Fullstack", 
+    title: "AI Video Generation Studio",
+    description:
+      "An AI-powered video generation web app that turns text prompts and visual style presets into structured 3-shot storyboards, compiles animated .webm videos in the browser via HTML5 Canvas and MediaRecorder, and provides a custom HTML5 video player with export controls.",
+    stack: [
+      { name: "Next.js" }, 
+      { name: "Tailwindcss" }, 
+      { name: "AI & Cloud: Groq Cloud API" }, 
+      { name: "HTML5 Canvas" },
+      { name: "MediaRecorder" }
+    ],
+    image: "/assets/work/ai-video-gen.PNG",
+    live: "https://ai-video-generator-six-coral.vercel.app/",
+    github: "https://github.com/RafiaSuleman/ai-video-generator",
+  },
   {
-    num: "02",
+    num: "06",
     catagories: "E-Commerce",
     title: "A Shopping Website- Kitchen Utensils Store",
     description:
@@ -32,7 +87,7 @@ const projects = [
   },
 
   {
-    num: "04",
+    num: "07",
     catagories: "Frontend",
     title: "Serene BeautyPorlor",
     description:
@@ -45,7 +100,7 @@ const projects = [
  
   {
     // isma addition kr rahe hn jo k cv ma add ho gi
-    num: "05",
+    num: "08",
     catagories: "E-Commerce",
     title: "nextCommerce",
     description:
@@ -55,35 +110,10 @@ const projects = [
     live: "https://e-commerce-platform-sage.vercel.app/",
    
   },
+ 
+ 
   {
-    num: "06",
-    catagories: "MDX Blog",
-    title: "TechHives",
-    description:
-      "Modern blog platform: responsive design, dynamic posts, and seamless UX.",
-    stack: [{ name: "Tailwindcss" }, { name: "Nextjs" }, { name: "TypeScript" }, { name: "MDX" }],
-    image: "/assets/work/blogsection1.jpg",
-    live: "https://final-blog-pink.vercel.app/",
-    
-  },
-  {
-    num: "05",
-   catagories: "Fullstack", 
-    title: "AI Content Writer",
-    description:
-      "A high-performance AI tool that generates instant content using Groq Cloud API, featuring a persistent history sidebar and PDF export functionality.",
-    stack: [
-      { name: "Next.js" }, 
-      { name: "Tailwindcss" }, 
-      { name: "Groq AI" }, 
-      { name: "jsPDF" }
-    ],
-    image: "/assets/work/aiwritter.png", // Is path par apna screenshot save karein
-    live: "https://ai-content-writer-liart.vercel.app/",
-    github: "https://github.com/RafiaSuleman/AIContentWriter", // Apna GitHub link yahan dalein
-  },
-  {
-    num: "06",
+    num: "09",
     catagories: "Frontend",
     title: "Qariapp",
     description:
@@ -93,7 +123,7 @@ const projects = [
     live: "https://quranic-guide-qariapp.vercel.app/",
   },
   {
-    num: "07",
+    num: "10",
     catagories: "Frontend",
     title: "Quranic Guide - qariapp",
     description:

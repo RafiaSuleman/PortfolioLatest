@@ -83,6 +83,7 @@ export default function Home() {
       <section id="projects" className="section">
         <Work />
       </section>
+       
 
       <section id="services" className="section">
         <Service />
