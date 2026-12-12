@@ -1,231 +1,212 @@
 "use client";
-import React, { useState } from "react";
 
-import { BsArrowUpRight, BsGithub } from "react-icons/bs";
-import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { BsArrowUpRight, BsGithub } from "react-icons/bs";
 
+type Project = {
+  category: string;
+  title: string;
+  description: string;
+  stack: string[];
+  image: string;
+  live: string;
+  github?: string;
+};
 
-const projects = [
-   {
-    num: "01",
-    catagories: "MDX Blog",
-    title: "TechHives",
-    description:
-      "Modern blog platform: responsive design, dynamic posts, and seamless UX.",
-    stack: [{ name: "Tailwindcss" }, { name: "Nextjs" }, { name: "TypeScript" }, { name: "MDX" }],
-    image: "/assets/work/blogsection1.jpg",
-    live: "https://final-blog-pink.vercel.app/",
-    
-  },
+const projects: Project[] = [
   {
-    num: "02",
-    catagories: "AI ChatBot",
-    title: "Relay | Everyday assistant Bot",
+    category: "AI Chatbot",
+    title: "Relay Bot",
     description:
-      "It streams real-time responses and offers four assistant personas, multi-turn conversations, and syntax-highlighted code blocks with one-click copying.",
-    stack: [{ name: "Tailwindcss" }, { name: "Nextjs" }, { name: "TypeScript" }, { name: "Groq API" },{ name: "OpenAI" },{ name: "JavaScript SDK" },{ name: "React Markdown" },{ name: "Highlight.js" },{ name: " Lucide React" }] ,
+      "An AI chat app with streaming responses, four assistant personas, and syntax-highlighted code blocks with one-click copying.",
+    stack: [
+      "Next.js",
+      "Tailwind CSS",
+      "TypeScript",
+      "Groq API",
+      "OpenAI JavaScript SDK",
+      "React Markdown",
+      "Highlight.js",
+      "Lucide React",
+    ],
     image: "/assets/work/image.png",
     live: "https://relay-bot-rose.vercel.app/",
   },
   {
-    num: "03",
-    catagories: "E-Commerce",
-    title: "A Shopping Website - Electronics Gadget Store",
+    category: "Full-Stack AI",
+    title: "AI Content Generator",
     description:
-      "sleek design, responsive layout, and seamless shopping experience.",
-    stack: [{ name: "Tailwindcss" }, { name: "Nextjs" }, { name: "TypeScript" }, { name: "Sanity" }],
+      "A responsive dashboard for real-time AI writing, with a FastAPI backend, Groq integration, and PDF export.",
+    stack: [
+      "Next.js",
+      "Tailwind CSS",
+      "Groq Cloud API",
+      "Python",
+      "FastAPI",
+      "Uvicorn",
+      "jsPDF",
+    ],
+    image: "/assets/work/aiwritter.png",
+    live: "https://ai-content-writer-liart.vercel.app/",
+    github: "https://github.com/RafiaSuleman/AIContentWriter",
+  },
+  {
+    category: "MDX Blog",
+    title: "TechHives",
+    description: "A responsive blog platform with dynamic MDX posts.",
+    stack: ["Next.js", "Tailwind CSS", "TypeScript", "MDX"],
+    image: "/assets/work/blogsection1.jpg",
+    live: "https://final-blog-pink.vercel.app/",
+  },
+  {
+    category: "E-Commerce",
+    title: "GadgetGlide",
+    description: "A responsive online store for browsing and shopping for electronics.",
+    stack: ["Next.js", "Tailwind CSS", "TypeScript", "Sanity"],
     image: "/assets/work/gadgetglide.png",
     live: "https://gadget-glide.vercel.app",
-    github: "https://github.com/RafiaSuleman/GadgetGlide"
+    github: "https://github.com/RafiaSuleman/GadgetGlide",
   },
-   {
-    num: "04",
-   catagories: "Fullstack", 
-    title: "AI-Powered Content Generator / Dashboard",
-    description:
-      "An end-to-end full-stack web application designed for real-time AI content generation. It features a responsive and modern frontend built with Next.js and Tailwind CSS, powered by a high-performance Python FastAPI backend. The system integrates the Groq Cloud API (openai/gpt-oss-120b) via asynchronous REST endpoints to deliver lightning-fast AI responses, complete with secure environment variable management and CORS configuration.",
-    stack: [
-      { name: "Next.js" }, 
-      { name: "Tailwindcss" }, 
-      { name: "AI & Cloud: Groq Cloud API" }, 
-      { name: "Backend: Python, FastAPI, Uvicorn" },
-      { name: "jsPDF" }
-    ],
-    image: "/assets/work/aiwritter.png", // Is path par apna screenshot save karein
-    live: "https://ai-content-writer-liart.vercel.app/",
-    github: "https://github.com/RafiaSuleman/AIContentWriter", // Apna GitHub link yahan dalein
-  },
-   {
-    num: "05",
-   catagories: "Fullstack", 
+  {
+    category: "Full-Stack AI",
     title: "AI Video Generation Studio",
     description:
-      "An AI-powered video generation web app that turns text prompts and visual style presets into structured 3-shot storyboards, compiles animated .webm videos in the browser via HTML5 Canvas and MediaRecorder, and provides a custom HTML5 video player with export controls.",
-    stack: [
-      { name: "Next.js" }, 
-      { name: "Tailwindcss" }, 
-      { name: "AI & Cloud: Groq Cloud API" }, 
-      { name: "HTML5 Canvas" },
-      { name: "MediaRecorder" }
-    ],
+      "Turns text prompts into three-shot storyboards and exports animated WebM clips from the browser.",
+    stack: ["Next.js", "Tailwind CSS", "Groq Cloud API", "HTML5 Canvas", "MediaRecorder"],
     image: "/assets/work/ai-video-gen.PNG",
     live: "https://ai-video-generator-six-coral.vercel.app/",
     github: "https://github.com/RafiaSuleman/ai-video-generator",
   },
   {
-    num: "06",
-    catagories: "E-Commerce",
-    title: "A Shopping Website- Kitchen Utensils Store",
-    description:
-      "Top Kitchen products online store: sleek design, responsive layout, and seamless shopping experience.",
-    stack: [{ name: "Tailwindcss" }, { name: "Nextjs" }, { name: "Sanity" }, { name: "GROQ" },{ name: "AIChatbot" }],
+    category: "E-Commerce",
+    title: "Kitchen Utensils Store",
+    description: "A responsive kitchenware storefront with an AI chatbot.",
+    stack: ["Next.js", "Tailwind CSS", "Sanity", "GROQ"],
     image: "/assets/work/kitchenutinsils.png",
     live: "https://kitchen-utensils-store.vercel.app/",
-   
   },
-
   {
-    num: "07",
-    catagories: "Frontend",
-    title: "Serene BeautyPorlor",
-    description:
-      "Elegant beauty salon app: seamless booking, services, and user-friendly design.",
-    stack: [{ name: "Tailwindcss" }, { name: "Nextjs" }, { name: "TypeScript" }],
+    category: "Frontend",
+    title: "Serene Beauty Parlour",
+    description: "A beauty salon website for browsing services and booking appointments.",
+    stack: ["Next.js", "Tailwind CSS", "TypeScript"],
     image: "/assets/work/beautyporlor.jpg",
     live: "https://beautypolorapp.vercel.app/",
-   
   },
- 
   {
-    // isma addition kr rahe hn jo k cv ma add ho gi
-    num: "08",
-    catagories: "E-Commerce",
+    category: "E-Commerce",
     title: "nextCommerce",
-    description:
-      "Stylish website: clean design, responsive layout, seamless navigation",
-    stack: [{ name: "Tailwindcss" }, { name: "nextjs" }, { name: "typeScript" },{ name: "Sanity" }],
+    description: "An online storefront with a responsive layout and a Sanity CMS integration.",
+    stack: ["Next.js", "Tailwind CSS", "TypeScript", "Sanity"],
     image: "/assets/work/ecommerce.jpg",
     live: "https://e-commerce-platform-sage.vercel.app/",
-   
   },
- 
- 
   {
-    num: "09",
-    catagories: "Frontend",
+    category: "Frontend",
     title: "Qariapp",
-    description:
-      "Comprehensive Quranic app: intuitive interface, guidance, and easy navigation.",
-    stack: [{ name: "Tailwindcss" }, { name: "nextjs" }, { name: "typeScript" }],
+    description: "A Quran learning app with an easy-to-navigate interface and guidance.",
+    stack: ["Next.js", "Tailwind CSS", "TypeScript"],
     image: "/assets/work/qariapp.jpg",
     live: "https://quranic-guide-qariapp.vercel.app/",
   },
   {
-    num: "10",
-    catagories: "Frontend",
-    title: "Quranic Guide - qariapp",
-    description:
-      "Making Quranic learning accessible to all, right from home.",
-    stack: [{ name: "Tailwindcss" }, { name: "Nextjs" }, { name: "TypeScript" }],
+    category: "Frontend",
+    title: "Quranic Guide",
+    description: "A website that makes Quranic learning accessible from home.",
+    stack: ["Next.js", "Tailwind CSS", "TypeScript"],
     image: "/assets/work/quranicguide.jpg",
     live: "https://quranic-guide-qariapp-26cewznsq-rafia-khurshids-projects.vercel.app/about",
-   
   },
 ];
 
-
-
-const Work = () => {
- 
- return (
-  <motion.section
-    initial={{ opacity: 0, y: 30 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.6 }}
-    className="w-full"
-  >
-    <div className="container mx-auto">
-      <div className="text-center mb-12">
-        <h2 className="section-title">
-          Featured <span className="gradient-text">Projects</span>
+export default function Work() {
+  return (
+    <div className="container mx-auto px-5 sm:px-8">
+      <header className="mb-8">
+        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+          Featured projects
         </h2>
-
-        <p className="text-white/60 max-w-2xl mx-auto">
-          A collection of my web development and AWS cloud projects.
+        <p className="mt-3 max-w-xl text-sm leading-relaxed text-[color:var(--portfolio-muted)] sm:text-base">
+          Explore my AI apps, e-commerce sites, and frontend projects.
         </p>
-      </div>
+      </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-        {projects.map((project, index) => (
-          <motion.div
-            key={index}
-            whileHover={{ y: -8 }}
-            transition={{ duration: 0.25 }}
-            className="glass-card rounded-3xl overflow-hidden group"
+      <div className="grid gap-6 md:grid-cols-2">
+        {projects.map((project) => (
+          <article
+            key={project.live}
+            className="glass-card group flex h-full flex-col rounded-2xl p-3 transition-colors hover:border-[color:var(--portfolio-accent)] focus-within:border-[color:var(--portfolio-accent)]"
           >
-            <div className="relative h-[240px] overflow-hidden">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-[color:var(--portfolio-border)] bg-[var(--portfolio-bg)]">
               <Image
                 src={project.image}
+                alt={`${project.title} interface`}
                 fill
-                className="object-cover group-hover:scale-105 transition-transform duration-500"
-                alt={project.title}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="object-cover object-top motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
               />
-
-              <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#0B1020]/80 backdrop-blur-sm text-sm text-white">
-                {project.catagories}
-              </div>
             </div>
 
-            <div className="p-6">
-              <h3 className="text-xl font-bold text-white mb-3">
+            <div className="flex flex-1 flex-col px-3 pb-3 pt-5 sm:px-5 sm:pb-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[color:var(--portfolio-accent)]">
+                {project.category}
+              </p>
+
+              <h3 className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">
                 {project.title}
               </h3>
 
-              <p className="text-white/60 text-sm leading-6 mb-5">
+              <p className="mt-2 text-sm leading-relaxed text-[color:var(--portfolio-muted)]">
                 {project.description}
               </p>
 
-              <div className="flex flex-wrap gap-2 mb-6">
-                {project.stack.map((item, stackIndex) => (
-                  <span
-                    key={stackIndex}
-                    className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-white/70 text-xs"
+              <ul
+                aria-label="Technologies"
+                className="mb-5 mt-4 flex flex-wrap gap-2"
+              >
+                {project.stack.map((technology) => (
+                  <li
+                    key={technology}
+                    className="rounded-md border border-[color:var(--portfolio-border)] bg-[var(--portfolio-bg)] px-2.5 py-1 text-xs text-[color:var(--portfolio-muted)]"
                   >
-                    {item.name}
-                  </span>
+                    {technology}
+                  </li>
                 ))}
-              </div>
+              </ul>
 
-              <div className="flex items-center gap-3">
-                <Link
+              <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[color:var(--portfolio-border)] pt-3">
+                <a
                   href={project.live}
                   target="_blank"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#8B5CF6] text-white text-sm font-semibold hover:bg-[#7C3AED] transition-all"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-[color:var(--portfolio-accent)] hover:underline"
                 >
-                  Live Project
-                  <BsArrowUpRight />
-                </Link>
+                  Live demo
+                  <span className="sr-only">
+                    {" "}for {project.title} (opens in a new tab)
+                  </span>
+                  <BsArrowUpRight aria-hidden="true" />
+                </a>
 
                 {project.github && (
-                  <Link
+                  <a
                     href={project.github}
                     target="_blank"
-                    className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/20 text-white hover:bg-white hover:text-[#0B1020] transition-all"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-[color:var(--portfolio-muted)] hover:text-[color:var(--portfolio-text)] hover:underline"
                   >
-                    <BsGithub />
-                  </Link>
+                    <BsGithub aria-hidden="true" />
+                    GitHub
+                    <span className="sr-only">
+                      {" "}repository for {project.title} (opens in a new tab)
+                    </span>
+                  </a>
                 )}
               </div>
             </div>
-          </motion.div>
+          </article>
         ))}
       </div>
     </div>
-  </motion.section>
-);
-};
-
-export default Work;
+  );
+}

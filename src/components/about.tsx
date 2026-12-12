@@ -1,61 +1,60 @@
-import React from 'react'
+const highlights = [
+  {
+    title: "Frontend",
+    description: "Next.js, React, JavaScript & Tailwind CSS",
+  },
+  {
+    title: "Backend",
+    description: "Node.js, Prisma, MongoDB & Sanity",
+  },
+  {
+    title: "AWS",
+    description: "EC2, S3, EBS, ALB & Security Groups",
+  },
+  {
+    title: "Focus",
+    description: "Modern, responsive & user-friendly websites",
+  },
+];
 
-const About = () => {
+export default function About() {
   return (
-   <div className="container mx-auto">
-    <div className="text-center mb-12">
-      <h2 className="section-title">
-        About <span className="gradient-text">Me</span>
-      </h2>
-    </div>
+    <div className="container mx-auto px-5 sm:px-8">
+      <header className="mb-8">
+        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+          About me
+        </h2>
+      </header>
 
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-      <div className="glass-card rounded-3xl p-8">
-        <p className="text-white/70 leading-8 text-base md:text-lg">
-          I&apos;m a Full-Stack Web Developer focused on creating modern,
-          responsive and user-friendly websites using Next.js and modern web
-          technologies.
-        </p>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <div className="glass-card space-y-4 rounded-2xl p-6 text-base leading-relaxed text-[color:var(--portfolio-muted)] sm:p-8">
+          <p>
+            I&apos;m a Full-Stack Web Developer focused on creating modern,
+            responsive and user-friendly websites using Next.js and modern web
+            technologies.
+          </p>
 
-        <p className="text-white/70 leading-8 text-base md:text-lg mt-5">
-          I also have hands-on experience with AWS cloud infrastructure through
-          practical projects and training, including EC2, S3, EBS, ALB and
-          Linux-based deployment.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <div className="glass-card rounded-2xl p-6">
-          <h3 className="h3 text-white mb-3">Frontend</h3>
-          <p className="text-white/60">
-            Next.js, React, JavaScript & Tailwind CSS
+          <p>
+            I also have hands-on experience with AWS cloud infrastructure through
+            practical projects and training, including EC2, S3, EBS, ALB and
+            Linux-based deployment.
           </p>
         </div>
 
-        <div className="glass-card rounded-2xl p-6">
-          <h3 className="h3 text-white mb-3">Backend</h3>
-          <p className="text-white/60">
-            Node.js, Prisma, MongoDB & Sanity
-          </p>
-        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {highlights.map(({ title, description }) => (
+            <div key={title} className="glass-card rounded-2xl p-5 sm:p-6">
+              <h3 className="text-lg font-semibold text-[color:var(--portfolio-accent)]">
+                {title}
+              </h3>
 
-        <div className="glass-card rounded-2xl p-6">
-          <h3 className="h3 text-white mb-3">AWS</h3>
-          <p className="text-white/60">
-            EC2, S3, EBS, ALB & Security Groups
-          </p>
-        </div>
-
-        <div className="glass-card rounded-2xl p-6">
-          <h3 className="h3 text-white mb-3">Focus</h3>
-          <p className="text-white/60">
-            Modern, responsive & user-friendly websites
-          </p>
+              <p className="mt-2 text-sm leading-relaxed text-[color:var(--portfolio-muted)]">
+                {description}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </div>
-  </div>
-  )
+  );
 }
-
-export default About

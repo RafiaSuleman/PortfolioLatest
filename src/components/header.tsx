@@ -1,28 +1,27 @@
-"use client";
-
-import React from "react";
 import Link from "next/link";
 import Navbar from "./navbar";
-import { Button } from "./ui/button";
 import MobileNav from "./ui/mobilenav";
 
-const Header = () => {
+export default function Header() {
   return (
-    <header className="fixed top-0 left-0 w-full z-50 bg-[#0B1020]/80 backdrop-blur-md border-b border-white/10">
-      <div className="container mx-auto flex justify-between items-center h-20">
-        <Link href="#home">
-          <h1 className="text-3xl font-semibold">
-            Rafia<span className="text-color">.</span>
-          </h1>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[color:var(--portfolio-border)] bg-[var(--portfolio-bg)]">
+      <div className="container mx-auto flex h-20 items-center justify-between gap-6 px-5 sm:px-8">
+        <Link
+          href="#home"
+          aria-label="Rafia Khurshid, home"
+          className="inline-flex min-h-11 items-center rounded-sm text-2xl font-bold tracking-tight text-[color:var(--portfolio-text)] sm:text-3xl"
+        >
+          Rafia<span className="text-color">.</span>
         </Link>
 
-        <div className="hidden xl:flex gap-8 items-center">
+        <div className="hidden items-center gap-8 xl:flex">
           <Navbar />
 
-          <Link href="#contact">
-            <Button className="bg-color text-white hover:bg-[#7c3aed]">
-              Hire Me
-            </Button>
+          <Link
+            href="#contact"
+            className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-xl border border-[color:var(--portfolio-accent)] px-5 text-sm font-semibold text-[color:var(--portfolio-accent)] hover:bg-[var(--portfolio-accent)] hover:text-[color:var(--portfolio-bg)] motion-safe:transition-colors"
+          >
+            Hire Me
           </Link>
         </div>
 
@@ -32,6 +31,4 @@ const Header = () => {
       </div>
     </header>
   );
-};
-
-export default Header;
+}

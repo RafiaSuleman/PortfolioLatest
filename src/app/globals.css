@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --portfolio-bg: #111322;
+  --portfolio-surface: #1b1e32;
+  --portfolio-border: #323650;
+  --portfolio-text: #f6f4ff;
+  --portfolio-muted: #b7bcd3;
+  --portfolio-accent: #c4adff;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 100px;
@@ -10,14 +19,19 @@ html {
 body {
   margin: 0;
   padding: 0;
-  background: #0b1020;
-  color: #f8fafc;
+  background-color: var(--portfolio-bg);
+  color: var(--portfolio-text);
   font-family: Arial, Helvetica, sans-serif;
 }
 
 @layer base {
   * {
-    @apply border-border;
+    border-color: var(--portfolio-border);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--portfolio-accent);
+    outline-offset: 4px;
   }
 
   .h1 {
@@ -33,23 +47,23 @@ body {
   }
 
   .text-color {
-    color: #8b5cf6;
+    color: var(--portfolio-accent);
   }
 
   .bg-color {
-    background-color: #8b5cf6;
+    background-color: var(--portfolio-accent);
   }
 
   .border-color {
-    border-color: #8b5cf6;
+    border-color: var(--portfolio-accent);
   }
 
   .text-outline-hover {
-    -webkit-text-stroke: 1px #8b5cf6;
+    -webkit-text-stroke: 1px var(--portfolio-accent);
   }
 
   .text-outline {
-    -webkit-text-stroke: 1px #ffffff;
+    -webkit-text-stroke: 1px var(--portfolio-text);
   }
 }
 
@@ -63,15 +77,24 @@ body {
   }
 
   .gradient-text {
-    background: linear-gradient(90deg, #8b5cf6, #ffffff);
+    background: linear-gradient(
+      90deg,
+      var(--portfolio-accent),
+      var(--portfolio-text)
+    );
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .glass-card {
-    background: rgba(21, 29, 50, 0.85);
-    border: 1px solid rgba(139, 92, 246, 0.2);
-    backdrop-filter: blur(12px);
+    background-color: var(--portfolio-surface);
+    border: 1px solid var(--portfolio-border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

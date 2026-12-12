@@ -1,88 +1,51 @@
-import React from 'react'
+const skillGroups = [
+  {
+    title: "Frontend",
+    skills: ["HTML", "CSS", "JavaScript", "React", "Next.js", "Tailwind CSS"],
+  },
+  {
+    title: "Backend & Database",
+    skills: ["Node.js", "Prisma", "MongoDB", "Sanity", "API Integration"],
+  },
+  {
+    title: "Cloud & Infrastructure",
+    skills: ["AWS EC2", "ALB", "S3", "EBS", "Security Groups", "Linux", "Apache"],
+  },
+];
 
-const Skills = () => {
+export default function Skills() {
   return (
-  <div className="container mx-auto">
-    <div className="text-center mb-12">
-      <h2 className="section-title">
-        My <span className="gradient-text">Skills</span>
-      </h2>
+    <div className="container mx-auto px-5 sm:px-8">
+      <header className="mb-8">
+        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+          Skills
+        </h2>
 
-      <p className="text-white/60 max-w-2xl mx-auto">
-        Technologies and tools I use to build modern websites and cloud-based
-        solutions.
-      </p>
-    </div>
+        <p className="mt-3 max-w-xl text-sm leading-relaxed text-[color:var(--portfolio-muted)] sm:text-base">
+          Technologies I use to build web apps, integrate APIs, and deploy on AWS.
+        </p>
+      </header>
 
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div className="glass-card rounded-3xl p-7 hover:-translate-y-2 transition-all duration-300">
-        <h3 className="h3 text-color mb-5">Frontend</h3>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {skillGroups.map(({ title, skills }) => (
+          <div key={title} className="glass-card rounded-2xl p-5 sm:p-6">
+            <h3 className="text-lg font-semibold text-[color:var(--portfolio-accent)]">
+              {title}
+            </h3>
 
-        <div className="flex flex-wrap gap-3">
-          {[
-            "HTML",
-            "CSS",
-            "JavaScript",
-            "React",
-            "Next.js",
-            "Tailwind CSS",
-          ].map((skill) => (
-            <span
-              key={skill}
-              className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white/80 text-sm"
-            >
-              {skill}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <div className="glass-card rounded-3xl p-7 hover:-translate-y-2 transition-all duration-300">
-        <h3 className="h3 text-color mb-5">Backend & Database</h3>
-
-        <div className="flex flex-wrap gap-3">
-          {[
-            "Node.js",
-            "Prisma",
-            "MongoDB",
-            "Sanity",
-            "API Integration",
-          ].map((skill) => (
-            <span
-              key={skill}
-              className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white/80 text-sm"
-            >
-              {skill}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <div className="glass-card rounded-3xl p-7 hover:-translate-y-2 transition-all duration-300">
-        <h3 className="h3 text-color mb-5">Cloud & Infrastructure</h3>
-
-        <div className="flex flex-wrap gap-3">
-          {[
-            "AWS EC2",
-            "ALB",
-            "S3",
-            "EBS",
-            "Security Groups",
-            "Linux",
-            "Apache",
-          ].map((skill) => (
-            <span
-              key={skill}
-              className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white/80 text-sm"
-            >
-              {skill}
-            </span>
-          ))}
-        </div>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {skills.map((skill) => (
+                <li
+                  key={skill}
+                  className="rounded-md border border-[color:var(--portfolio-border)] bg-[var(--portfolio-bg)] px-3 py-1.5 text-sm text-[color:var(--portfolio-muted)]"
+                >
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </div>
-  </div>
-  )
+  );
 }
-
-export default Skills
